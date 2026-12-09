@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mechanical engineering portfolio">
+  <title>John Cedrick M. Villanueva | Mechanical Engineering Portfolio</title>
+  <style>
+    :root {
+      --navy: #10243a;
+      --blue: #176b87;
+      --cyan: #39a6b8;
+      --ink: #1c2936;
+      --muted: #637181;
+      --paper: #f4f7fa;
+      --white: #ffffff;
+      --line: #dce4eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16,36,58,.97); color: white;
+      box-shadow: 0 3px 14px rgba(0,0,0,.12);
+    }
+    nav {
+      min-height: 68px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: .5px; }
+    .brand span { color: #6ed1dc; }
+    .nav-links { display: flex; gap: 22px; list-style: none; flex-wrap: wrap; }
+    .nav-links a { font-size: .92rem; color: #e8f0f5; }
+    .nav-links a:hover { color: #6ed1dc; }
+    .menu-button { display: none; background: none; color: white; border: 1px solid #668094; padding: 7px 10px; border-radius: 6px; }
+    .hero {
+      color: white; padding: 80px 0;
+      background: linear-gradient(120deg, rgba(11,31,51,.97), rgba(23,107,135,.90)),
+        repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.04) 22px 23px);
+    }
+    .hero-grid { display:grid; grid-template-columns:1.35fr .8fr; align-items:center; gap:55px; }
+    .hero-photo {
+      display:block; width:100%; max-width:350px; height:430px;
+      object-fit:cover; object-position:center 20%;
+      border:4px solid rgba(120,216,225,.9); border-radius:18px;
+      box-shadow:0 18px 45px rgba(0,0,0,.28); justify-self:end;
+    }
+    .eyebrow { color: #78d8e1; text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; font-weight: 700; }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.08; margin: 15px 0; max-width: 800px; }
+    .hero p { max-width: 650px; color: #e0ebf1; font-size: 1.12rem; margin-bottom: 28px; }
+    .button {
+      display: inline-block; background: #6ed1dc; color: #10243a;
+      padding: 12px 20px; border-radius: 6px; font-weight: 700;
+      margin: 5px 8px 5px 0; transition: .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: white; }
+    .button.outline { background: transparent; color: white; border: 1px solid #b9d5df; }
+    section { padding: 75px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading .eyebrow { color: var(--blue); }
+    h2 { color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.5rem); margin-top: 5px; }
+    .intro { color: var(--muted); max-width: 760px; }
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 35px; align-items: start; }
+    .info-panel, .card {
+      background: white; border: 1px solid var(--line); border-radius: 12px;
+      padding: 25px; box-shadow: 0 8px 25px rgba(16,36,58,.05);
+    }
+    .info-panel h3, .card h3 { color: var(--navy); margin-bottom: 10px; }
+    .quick-facts { list-style: none; }
+    .quick-facts li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .quick-facts li:last-child { border: 0; }
+    .quick-facts strong { color: var(--navy); }
+    .skills-grid, .project-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+    .skill-list { list-style: none; color: var(--muted); }
+    .skill-list li { padding: 5px 0; }
+    .skill-list li::before { content: "✓"; color: var(--cyan); font-weight: 800; margin-right: 9px; }
+    .project-card { overflow: hidden; padding: 0; display: flex; flex-direction: column; }
+    .project-image {
+      height: 155px; display: grid; place-items: center; color: #d9f5f7;
+      font-size: 2.7rem; font-weight: 800;
+      background: linear-gradient(135deg, #10243a, #176b87);
+    }
+    .project-content { padding: 22px; display: flex; flex-direction: column; flex 1; }
+    .project-content .button { margin-top: auto; align-self: flex-start; }
+    .project-card {
+    height: 100%;
+}
+
+.project-content {
+    height: 100%;
+    min-height: 230px;
+}
+
+.project-content .button {
+    margin: auto 8px 0 0;
+    align-self: flex-start;
+}
+    .tag { display: inline-block; background: #e7f4f6; color: #176b87; padding: 4px 9px; border-radius: 20px; font-size: .75rem; margin: 5px 4px 0 0; }
+    .project-content p, .card p { color: var(--muted); font-size: .95rem; }
+    .timeline { border-left: 3px solid var(--cyan); padding-left: 22px; margin-top: 25px; }
+    .timeline-item { margin: 0 0 25px; }
+    .timeline-item h3 { color: var(--navy); }
+    .timeline-item .date { color: var(--blue); font-weight: 700; font-size: .88rem; }
+    .contact-wrap { background: var(--navy); color: white; }
+    .contact-wrap h2 { color: white; }
+    .contact-wrap .intro { color: #d4e0e8; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 25px; }
+    .contact-item { padding: 14px 0; border-bottom: 1px solid #38516a; }
+    .contact-item strong { display: block; color: #78d8e1; font-size: .85rem; }
+    .contact-item a { overflow-wrap: anywhere; }
+    footer { background: #0a1928; color: #b8c8d4; text-align: center; padding: 22px; font-size: .88rem; }
+    @media (max-width: 800px) {
+      .skills-grid, .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .menu-button { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 5%; background: var(--navy); flex-direction: column; gap: 14px; }
+      .nav-links.open { display: flex; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      .hero-grid { grid-template-columns:1fr; gap:30px; }
+      .hero-photo { justify-self:start; max-width:260px; height:320px; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">ENGINEERING<span> PORTFOLIO</span></a>
+      <button class="menu-button" id="menuButton" aria-label="Toggle navigation">Menu ☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Mechanical Engineering Portfolio</div>
+          <h1>Hello, I'm <span style="color:#78d8e1">John Cedrick M. Villanueva.</span></h1>
+          <p>I am a fourth-year Bachelor of Science in Mechanical Engineering student at Laguna State Polytechnic University – Sta. Cruz Campus. I have developed foundational knowledge in mechanical engineering principles, machine design, manufacturing processes, and technical problem-solving through academic coursework and engineering projects. I am a responsible, adaptable, and motivated individual who is eager to gain practical industry experience, develop my technical skills, and contribute to a professional engineering environment.</p>
+          <a class="button" href="#projects">Explore My Work</a>
+          <a class="button outline" href="#contact">Contact Me</a>
+        </div>
+        <img class="hero-photo" src="profile.webp.jpg" alt="Professional portrait">
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Introduction</div>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-grid">
+          <p class="intro">I am a Bachelor of Science in Mechanical Engineering student at Laguna State Polytechnic University – Sta. Cruz Campus. I am developing my technical knowledge through academic projects, laboratory activities, and engineering coursework. I value continuous learning, teamwork, and applying engineering concepts to practical problems. </p>
+          <div class="info-panel">
+            <h3>Quick Information</h3>
+            <ul class="quick-facts">
+              <li><strong>Program:</strong> BS Mechanical Engineering</li>
+              <li><strong>University:</strong> Laguna State Polytechnic Universit-Sta. Cruz Campus</li>
+              <li><strong>Location:</strong> Brgy. Bubukal, Sta. Cruz Laguna</li>
+              <li><strong>Status:</strong> Fourth-Year Student / OJT Applicant</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:#eaf0f5">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Capabilities</div>
+          <h2>Technical Skills</h2>
+          <p class="intro"></p>
+        </div>
+        <div class="skills-grid">
+          <div class="card"><h3>Engineering Knowledge</h3><ul class="skill-list">
+            <li>Machine Design</li><li>Power Plant Design and Renewable Energy</li><li>Industrial Plant Engineering</li><li>Engineering Mathematics</li>
+          </ul></div>
+          <div class="card"><h3>Technical & Digital</h3><ul class="skill-list">
+            <li>Technical documentation</li><li>Engineering calculations</li><li>Microsoft Word and Excel</li><li>Auto CAD</li>
+          </ul></div>
+          <div class="card"><h3>Professional Skills</h3><ul class="skill-list">
+            <li>Analytical problem-solving</li><li>Teamwork and collaboration</li><li>Adaptability</li><li>Time management</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Selected Work</div>
+          <h2>Academic Projects</h2>
+          <p class="intro">This section showcases selected academic projects completed throughout my Mechanical Engineering studies. Each project highlights my application of engineering principles, technical knowledge, problem-solving skills, and practical understanding of mechanical systems and industrial processes.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card project-card">
+            <div class="project-image">01</div>
+            <div class="project-content">
+              <h3>Power Plant Design and Renewable Energy</h3>
+              <p>A compilation of academic worksheets covering
+    power plant systems, thermodynamic analysis,
+    boiler performance, and renewable energy applications.</p>
+              <span class="tag">Power Plant Design</span><span class="tag">Thermodynamics</span><span class="tag">Renewable Energy</span>
+<a class="button"
+     href="projects/PPD-COMPILATION-VILLANUEVA.pdf"
+     target="_blank"
+     rel="noopener">
+     View Complete Compilation
+  </a>
+            </div>
+          </article>
+          <article class="card project-card">
+            <div class="project-image">02</div>
+            <div class="project-content">
+              <h3>Machine Design Calculations</h3>
+              <p>A compilation of different machine design calculations showcasing the knowledge on machine elements and applying engineering principles in designing</p>
+              <span class="tag">Flexible Transmitting Elements</span><span class="tag">Gears Design</span><span class="tag">Bearings</span><span class="tag">Brakes and Clutches</span>
+
+<a class="button"
+   href="projects/MD-COMPILATION-VILLANUEVA.pdf"
+   target="_blank"
+   rel="noopener">
+   View Complete Documentation
+</a>
+
+            </div>
+          </article>
+          <article class="card project-card">
+            <div class="project-image">03</div>
+            <div class="project-content">
+              <h3>Auto CAD Software</h3>
+              <p>A compilation of technical drawings and CAD-related
+    academic works demonstrating engineering drafting,
+    drawing interpretation, and technical visualization.</p>
+              <span class="tag">2D and 3D models</span><span class="tag">Engineering drafting</span>
+<a class="button"
+     href="projects/CAD-COMPILATION-VILLANUEVA.pdf"
+     target="_blank"
+     rel="noopener">
+     View Complete Documentation
+  </a>
+
+            </div>
+          </article>
+<article class="card project-card">
+  <div class="project-image">04</div>
+
+  <div class="project-content">
+    <h3>Industrial Plant Engineering</h3>
+
+    <p>
+      Compilation of academic works involving industrial processes,
+      production systems, process analysis, and engineering
+      applications in manufacturing operations.
+    </p>
+
+    <span class="tag">Refrigeration</span>
+    <span class="tag">Airconditioning</span>
+    <span class="tag">Pipings</span>
+    <span class="tag">Ducting</span>
+
+    <a
+      class="button"
+      href="projects/IPE-COMPILATION-VILLANUEVA.pdf"
+      target="_blank"
+    >
+      View Complete Documentation
+    </a>
+  </div>
+</article>          
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE PROJECT ARCHIVES SECTION -->
+<section id="archives" class="section">
+  <div class="container">
+
+    <div class="section-header">
+      <h2>Complete Project Archives</h2>
+      <p>
+        Explore the complete collection of my academic
+        engineering works and technical documentation.
+      </p>
+    </div>
+
+    <div class="project-grid">
+
+      <!-- MACHINE DESIGN -->
+      <article class="card project-card">
+        <div class="project-image">01</div>
+
+        <div class="project-content">
+          <h3>Machine Design (MD)</h3>
+
+          <p>
+            A collection of machine design calculations,
+            engineering analyses, and mechanical design
+            problem solutions.
+          </p>
+
+          <span class="tag">Machine Design</span>
+          <span class="tag">Engineering Calculations</span>
+
+          <a
+            class="button"
+            href="https://drive.google.com/drive/folders/16oROb47u8xZl06qIzTdpP9Bdw-ewiyx5?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer">
+            Browse MD Documents
+          </a>
+        </div>
+      </article>
+
+      <!-- POWER PLANT DESIGN -->
+      <article class="card project-card">
+        <div class="project-image">02</div>
+
+        <div class="project-content">
+          <h3>Power Plant Design (PPD)</h3>
+
+          <p>
+            A compilation of academic works involving
+            power plant systems, engineering design,
+            and energy-related calculations.
+          </p>
+
+          <span class="tag">Power Plant</span>
+          <span class="tag">Energy Systems</span>
+
+          <a
+            class="button"
+            href="https://drive.google.com/drive/folders/17b5aP-8y5FI9DNuiIM-PEJcKBAm7Wcov?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer">
+            Browse PPD Documents
+          </a>
+        </div>
+      </article>
+
+      <!-- COMPUTER-AIDED DESIGN -->
+      <article class="card project-card">
+        <div class="project-image">03</div>
+
+        <div class="project-content">
+          <h3>Computer-Aided Design (CAD)</h3>
+
+          <p>
+            A collection of technical drawings and
+            computer-aided design outputs prepared
+            using AutoCAD.
+          </p>
+
+          <span class="tag">AutoCAD</span>
+          <span class="tag">Technical Drawing</span>
+
+          <a
+            class="button"
+            href="https://drive.google.com/drive/folders/1XkHfjdeHFTaNrccNRYBD5_UjuLwSGZzs?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer">
+            Browse CAD Documents
+          </a>
+        </div>
+      </article>
+
+      <!-- INDUSTRIAL PROCESS ENGINEERING -->
+      <article class="card project-card">
+        <div class="project-image">04</div>
+
+        <div class="project-content">
+          <h3>Industrial Process Engineering (IPE)</h3>
+
+          <p>
+            A compilation of academic works related
+            to industrial processes, manufacturing
+            operations, and production systems.
+          </p>
+
+          <span class="tag">Industrial Processes</span>
+          <span class="tag">Manufacturing</span>
+
+          <a
+            class="button"
+            href="https://drive.google.com/drive/folders/11nnEEiYwJiLSJd4cvu4Ez5FA6BLj7MCc?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer">
+            Browse IPE Documents
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+    
+
+
+
+    <section id="experience" style="background:#eaf0f5">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Background</div>
+          <h2>Education & Experience</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="date">CURRENT</div>
+            <h3>Bachelor of Science in Mechanical Engineering</h3>
+            <p>Laguna State Polytechnic University – Sta. Cruz Campus</p>
+            <p class="intro">June 2027 (Expected graduation year)</p>
+          </div>
+
+        <div class="timeline-item">
+          <div class="date">2021 - 2023</div>
+          <h3>Senior High School - STEM</h3>
+          <p>Citi Global College</p>
+          <p class="intro">
+          Completed Senior High School under the Science, Technology, Engineering, and Mathematics (STEM) strand.
+    </p>
+</div>
+
+        <div class="timeline-item">
+          <div class="date">2017 - 2021</div>
+          <h3>Junior High School</h3>
+          <p>Calamba Bayside Integrated School</p>
+          <p class="intro">
+          Completed Junior High School education.
+    </p>
+</div>
+
+          <div class="timeline-item">
+            <div class="date">2026 - Present</div>
+            <h3>On-the-Job Training Applicant </h3>
+            <p> Seeking Industry Training Opportunity</p>
+            <p class="intro"> Currently seeking an opportunity to gain practical industry experience, enhance technical skills, and apply Mechanical Engineering knowledge in a professional working environment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-wrap" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Get in Touch</div>
+          <h2>Contact Me</h2>
+          <p class="intro">I am open to internship opportunities, professional connections, and engineering-related learning experiences.</p>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <div class="contact-item"><strong>Email</strong><a href="mailto:your.email@example.com">johncedrickvillanueva3@gmail.com</a></div>
+            <div class="contact-item"><strong>Phone</strong><span>+63 975 850 1953</span></div>
+            <div class="contact-item"><strong>Location</strong><span>Calamba City, Laguna</span></div>
+          </div>
+          <div>
+            
+          <div class="contact-item"><strong>LinkedIn</strong><a href="https://www.linkedin.com/" target="_blank" rel="noopener">https://www.linkedin.com/in/villanueva-john-cedrick-m-44735344b/</a></div>
+
+<div class="contact-item">
+    <strong>Resume</strong>
+    <a
+        href="https://drive.google.com/file/d/10LXThL21ZE7Pq9O2tKkmVmZjH8axdHzK/view?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer">
+        View My Resume (PDF)
+    </a>
+</div>
+          
+            <p style="margin-top:18px;color:#d4e0e8"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> John Cedrick M. Villanueva Engineering Portfolio.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+  </script>
+</body>
+</html>
